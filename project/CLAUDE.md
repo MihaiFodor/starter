@@ -24,10 +24,10 @@ Load as little as possible, in this order:
 Pass `project-documentation` as the explicit search path. Git ignores that folder on `main`, so many search tools skip it when searching from the repository root.
 
 ```sh
-rg -l "PROJ-01" project-documentation             # docs that mention a task
-rg -l "src/auth/session" project-documentation    # docs about a file
-rg "@feature user-login" project                  # code of a feature
-rg "@task PROJ-01" project                        # code shaped by a task
+git -C project-documentation grep -l "PROJ-01"           # docs that mention a task
+git -C project-documentation grep -l "src/auth/session"  # docs about a file
+git grep "@feature user-login" -- project                # code of a feature
+git grep "@task PROJ-01" -- project                      # code shaped by a task
 ```
 
 ## Code comments that lead to the docs
